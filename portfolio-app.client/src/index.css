@@ -23,6 +23,7 @@
 @layer base {
   :root {
     color-scheme: light;
+    scroll-padding-block-start: calc(4rem + env(safe-area-inset-top, 0px));
     --page: #f8f7f2;
     --surface: #fdfcf8;
     --ink: #1c2923;
@@ -51,6 +52,8 @@
 
   body {
     @apply min-w-0 bg-page font-sans text-ink antialiased;
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
   }
 
   :where(a, button):focus-visible {
@@ -63,14 +66,28 @@
       scroll-behavior: smooth;
     }
   }
+
+  @media (width >= 48rem) {
+    :root {
+      scroll-padding-block-start: calc(4.75rem + env(safe-area-inset-top, 0px));
+    }
+  }
+}
+
+.site-header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.site-footer {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .skip-link {
   position: fixed;
-  z-index: 10;
-  inset-block-start: 1rem;
-  inset-inline-start: 1rem;
-  translate: 0 calc(-100% - 1.5rem);
+  z-index: 20;
+  inset-block-start: calc(1rem + env(safe-area-inset-top, 0px));
+  inset-inline-start: calc(1rem + env(safe-area-inset-left, 0px));
+  translate: 0 calc(-100% - 1.5rem - env(safe-area-inset-top, 0px));
 }
 
 .skip-link:focus {

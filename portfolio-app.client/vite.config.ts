@@ -3,10 +3,37 @@ import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 import plugin from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { VitePWA } from 'vite-plugin-pwa';
 import fs from 'fs';
 import path from 'path';
 import child_process from 'child_process';
 import { env } from 'process';
+
+const portfolioPwa = VitePWA({
+    registerType: 'autoUpdate',
+    includeAssets: ['favicon.ico', 'apple-touch-icon.png'],
+    manifest: {
+        name: 'Lyudmil Petrov | Portfolio',
+        short_name: 'LP Portfolio',
+        description: 'Web development and client-side AI projects by Lyudmil Petrov.',
+        display: 'standalone',
+        theme_color: '#254c39',
+        background_color: '#f8f7f2',
+        icons: [
+            { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: 'pwa-maskable-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+    },
+    workbox: {
+        globPatterns: [
+            'index.html',
+            'registerSW.js',
+            'assets/**/*.{js,css,woff,woff2,jpg,jpeg,png,svg,webp,avif}',
+        ],
+        navigateFallbackDenylist: [/\/(?:api|openapi|weatherforecast)(?:\/|\?|$)/i],
+    },
+});
 
 function getHttpsOptions() {
     const baseFolder =
@@ -47,7 +74,7 @@ const target = env.ASPNETCORE_HTTPS_PORT ? `https://localhost:${env.ASPNETCORE_H
 
 // https://vitejs.dev/config/
 export default defineConfig(({ command }) => ({
-    plugins: [plugin(), tailwindcss()],
+    plugins: [plugin(), tailwindcss(), portfolioPwa],
     resolve: {
         alias: {
             '@': fileURLToPath(new URL('./src', import.meta.url))

@@ -1,4 +1,6 @@
 import workspaceImage from './assets/workspace.jpg'
+import workspaceSmallImage from './assets/workspace-768.jpg'
+import InstallButton from './InstallButton'
 import { useTheme } from './theme'
 
 const githubProfile = 'https://github.com/lyudmilpetrov'
@@ -101,8 +103,8 @@ function App() {
         Skip to content
       </a>
 
-      <header className="border-b border-line">
-        <div className="mx-auto flex min-h-19 max-w-300 items-center justify-between gap-3 px-5 sm:px-8 lg:px-12">
+      <header className="site-header sticky top-0 z-10 border-b border-line bg-page">
+        <div className="mx-auto flex min-h-16 max-w-300 items-center justify-between gap-3 px-5 sm:px-8 md:min-h-19 lg:px-12">
           <a href="#top" className="flex min-h-11 shrink-0 items-center gap-3 rounded-md font-semibold" aria-label="Lyudmil Petrov, home">
             <span className="grid size-9 place-items-center rounded-[0.65rem] bg-action text-xs font-bold tracking-wide text-on-action" aria-hidden="true">LP</span>
             <span className="hidden sm:inline">Lyudmil Petrov</span>
@@ -116,31 +118,34 @@ function App() {
       </header>
 
       <main id="main" tabIndex={-1} className="mx-auto max-w-300 px-5 sm:px-8 lg:px-12">
-        <section aria-labelledby="intro-title" className="grid items-center gap-9 pt-12 pb-14 sm:pt-16 sm:pb-18 lg:grid-cols-[1fr_0.91fr] lg:gap-16 lg:pt-18 lg:pb-21">
+        <section aria-labelledby="intro-title" className="grid items-center gap-7 pt-9 pb-10 sm:gap-9 sm:pt-16 sm:pb-18 lg:grid-cols-[1fr_0.91fr] lg:gap-16 lg:pt-18 lg:pb-21">
           <div>
             <p className="mb-5 flex items-center gap-2.5 text-xs font-bold tracking-[0.19em] text-accent uppercase">
               <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
               Web development
             </p>
-            <h1 id="intro-title" className="font-display text-[clamp(4.25rem,8.75vw,7.5rem)] leading-[0.87] tracking-[-0.028em]">
+            <h1 id="intro-title" className="font-display text-[clamp(3.65rem,15vw,5.3rem)] leading-[0.9] tracking-[-0.028em] sm:text-[clamp(5.3rem,10vw,6.75rem)] lg:text-[clamp(5rem,8.75vw,7.5rem)] lg:leading-[0.87]">
               Building for <em className="block text-accent">the web.</em>
             </h1>
-            <p className="mt-7 max-w-[39ch] text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-5 max-w-[39ch] text-base leading-relaxed text-muted sm:mt-7 sm:text-lg">
               I’m Lyudmil Petrov. I build web applications with React, TypeScript, and .NET.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-8 sm:gap-x-5">
               <a href="#work" className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-action px-5 text-sm font-semibold text-on-action motion-safe:transition-colors hover:bg-action-hover">
                 Explore my work <Icon name="arrow" />
               </a>
               <a href={githubProfile} className="inline-flex min-h-12 items-center gap-1.5 rounded-md px-2 text-sm font-semibold text-accent hover:underline hover:underline-offset-4">
                 GitHub <Icon name="external" className="size-3.5" />
               </a>
+              <InstallButton />
             </div>
           </div>
 
-          <div className="aspect-[1.32] overflow-hidden rounded-[1.35rem] border border-line bg-tint sm:aspect-[1.45] lg:aspect-[1.08]">
+          <div className="aspect-[1.55] overflow-hidden rounded-2xl border border-line bg-tint sm:aspect-[1.45] sm:rounded-[1.35rem] lg:aspect-[1.08]">
             <img
               src={workspaceImage}
+              srcSet={`${workspaceSmallImage} 768w, ${workspaceImage} 1254w`}
+              sizes="(min-width: 75rem) 496px, (min-width: 64rem) 44vw, (min-width: 40rem) calc(100vw - 4rem), calc(100vw - 2.5rem)"
               alt=""
               className="block size-full object-cover object-center"
               width="1254"
@@ -151,12 +156,12 @@ function App() {
           </div>
         </section>
 
-        <section id="work" aria-labelledby="work-title" className="scroll-mt-6 border-t border-line pt-10 pb-14 sm:pt-13 sm:pb-18">
-          <h2 id="work-title" className="mb-6 font-display text-5xl leading-none sm:mb-8 sm:text-6xl">Selected work</h2>
+        <section id="work" aria-labelledby="work-title" className="scroll-mt-4 border-t border-line pt-8 pb-12 sm:scroll-mt-6 sm:pt-13 sm:pb-18">
+          <h2 id="work-title" className="mb-5 font-display text-[2.65rem] leading-none sm:mb-8 sm:text-6xl">Selected work</h2>
           <ul className="mb-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {liveProjects.map(({ title, description, url }) => (
               <li key={url}>
-                <a href={url} className="group flex h-full items-start justify-between gap-4 rounded-[1.35rem] border border-line bg-surface p-6 motion-safe:transition-colors hover:border-accent sm:p-7">
+                <a href={url} className="group flex h-full min-h-27 items-start justify-between gap-3 rounded-2xl border border-line bg-surface p-5 motion-safe:transition-colors hover:border-accent sm:rounded-[1.35rem] sm:p-7">
                   <div>
                     <h3 className="font-display text-[2rem] leading-none">{title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
@@ -189,8 +194,8 @@ function App() {
           </article>
         </section>
 
-        <section id="about" aria-labelledby="about-title" className="grid scroll-mt-6 gap-6 border-t border-line pt-10 pb-12 sm:py-14 md:grid-cols-[1fr_2fr] md:gap-10">
-          <h2 id="about-title" className="font-display text-5xl leading-none sm:text-6xl">About me</h2>
+        <section id="about" aria-labelledby="about-title" className="grid scroll-mt-4 gap-5 border-t border-line pt-8 pb-12 sm:scroll-mt-6 sm:py-14 md:grid-cols-[1fr_2fr] md:gap-10">
+          <h2 id="about-title" className="font-display text-[2.65rem] leading-none sm:text-6xl">About me</h2>
           <div className="max-w-[66ch] space-y-5 text-base leading-relaxed text-muted sm:text-lg">
             <p className="text-ink">
               AI enthusiast building zero-to-low-cost AI solutions where large language models (LLMs) run entirely client-side—offline, in the browser, and even on mobile devices. I’m passionate about making AI practical, private, and affordable. Visit my site to{' '}
@@ -220,7 +225,7 @@ function App() {
         </section>
       </main>
 
-      <footer className="border-t border-line">
+      <footer className="site-footer border-t border-line">
         <div className="mx-auto flex min-h-19 max-w-300 flex-wrap items-center justify-between gap-3 px-5 text-sm text-muted sm:px-8 lg:px-12">
           <span className="font-medium">Lyudmil Petrov</span>
           <a href="#top" className="inline-flex min-h-11 items-center gap-2 rounded-md font-semibold text-accent hover:underline hover:underline-offset-4">
