@@ -3,6 +3,25 @@ import { useTheme } from './theme'
 
 const githubProfile = 'https://github.com/lyudmilpetrov'
 const repositoryUrl = `${githubProfile}/portfolio-app`
+const clientSideAiUrl = 'https://lyudmilpetrov.github.io/client-side-free-ai/'
+
+const liveProjects = [
+  {
+    title: 'Client-Side Free AI',
+    description: 'Free AI demos that run in the browser.',
+    url: clientSideAiUrl,
+  },
+  {
+    title: 'ePermitsMV',
+    description: 'Online permitting for the City of Mountain View, California.',
+    url: 'https://epermits.mountainview.gov/',
+  },
+  {
+    title: 'Sella Health',
+    description: 'Sella Health’s web application.',
+    url: 'https://app.sellahealth.com/',
+  },
+]
 
 const iconPaths = {
   arrow: 'M4 12h16m-6-6 6 6-6 6',
@@ -134,6 +153,21 @@ function App() {
 
         <section id="work" aria-labelledby="work-title" className="scroll-mt-6 border-t border-line pt-10 pb-14 sm:pt-13 sm:pb-18">
           <h2 id="work-title" className="mb-6 font-display text-5xl leading-none sm:mb-8 sm:text-6xl">Selected work</h2>
+          <ul className="mb-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {liveProjects.map(({ title, description, url }) => (
+              <li key={url}>
+                <a href={url} className="group flex h-full items-start justify-between gap-4 rounded-[1.35rem] border border-line bg-surface p-6 motion-safe:transition-colors hover:border-accent sm:p-7">
+                  <div>
+                    <h3 className="font-display text-[2rem] leading-none">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
+                  </div>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-tint text-accent motion-safe:transition-colors group-hover:bg-action group-hover:text-on-action">
+                    <Icon name="external" className="size-4" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
           <article className="grid overflow-hidden rounded-[1.35rem] border border-line bg-surface md:grid-cols-[0.92fr_1fr]">
             <ProjectPreview />
             <div className="flex flex-col justify-center p-6 sm:p-8 lg:px-11 lg:py-8">
@@ -155,11 +189,34 @@ function App() {
           </article>
         </section>
 
-        <section id="about" aria-labelledby="about-title" className="grid scroll-mt-6 gap-4 border-t border-line pt-10 pb-12 sm:gap-7 sm:py-14 md:grid-cols-[0.92fr_1fr]">
+        <section id="about" aria-labelledby="about-title" className="grid scroll-mt-6 gap-6 border-t border-line pt-10 pb-12 sm:py-14 md:grid-cols-[1fr_2fr] md:gap-10">
           <h2 id="about-title" className="font-display text-5xl leading-none sm:text-6xl">About me</h2>
-          <p className="max-w-[48ch] text-base leading-relaxed text-muted sm:text-lg">
-            This site is where I share projects and experiment with the tools behind them. You can follow the source code from the first component to the GitHub Actions workflow that publishes it.
-          </p>
+          <div className="max-w-[66ch] space-y-5 text-base leading-relaxed text-muted sm:text-lg">
+            <p className="text-ink">
+              AI enthusiast building zero-to-low-cost AI solutions where large language models (LLMs) run entirely client-side—offline, in the browser, and even on mobile devices. I’m passionate about making AI practical, private, and affordable. Visit my site to{' '}
+              <a href={clientSideAiUrl} className="rounded-sm font-semibold text-accent underline underline-offset-4 hover:decoration-2">
+                explore free client-side AI in action
+              </a>.
+            </p>
+            <p>
+              I bring value beyond the formal scope of a job description. In many of my previous roles, I have led innovative initiatives that improved performance, streamlined workflows, and made day-to-day work easier for the entire team.
+            </p>
+            <p>
+              As a self-employed contractor, I have collaborated with several notable organizations. At the City of Mountain View, California, I helped unify diverse internal applications into a cohesive cloud-based system, reflecting my commitment to innovation, efficiency, and maintainability. At Aloysius Butler &amp; Clark, I rebuilt platforms using modern .NET infrastructure and AWS, demonstrating both adaptability and strong technical depth.
+            </p>
+            <p>
+              At Pathway Health Corp., I led the development of an application focused on health data management. This work involved AWS Lambda, Azure Functions, React, and modern .NET technologies to support real-time and historical data collection by consuming Fitbit APIs and GraphQL APIs from Canada’s largest healthcare provider. That experience further strengthened my expertise in complex data integration, cloud architecture, and scalable application design.
+            </p>
+            <p>
+              At Severn Trent Services, a leading UK utility provider, I played a key role in building a public RESTful API service in Azure, further showcasing my proficiency in API development and cloud-based solutions.
+            </p>
+            <p>
+              At TriNet, I was instrumental in developing a health and workers’ compensation claims system, highlighting my ability to deliver large-scale, industry-specific software solutions. This experience sharpened my ability to design reliable, tailored systems for complex healthcare and enterprise requirements.
+            </p>
+            <p>
+              Outside of work, I am passionate about nature and enjoy hiking, biking, skiing, snorkeling, and traveling. I am also an avid chess player and a fan of historical documentaries. These interests reflect the same curiosity, discipline, and love of problem-solving that I bring to software development every day.
+            </p>
+          </div>
         </section>
       </main>
 
