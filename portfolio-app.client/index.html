@@ -2,10 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About Me</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Lyudmil Petrov's web development portfolio, featuring work with React, TypeScript, and ASP.NET Core." />
+    <title>Lyudmil Petrov | Web Development Portfolio</title>
+    <script>
+      (() => {
+        let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+
+        try {
+          const saved = window.localStorage.getItem('portfolio-app-theme')
+          if (saved === 'light' || saved === 'dark') theme = saved
+        } catch {
+          // Fall back to the system preference when storage is unavailable.
+        }
+
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
