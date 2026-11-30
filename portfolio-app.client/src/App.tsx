@@ -1,29 +1,11 @@
 import workspaceImage from './assets/workspace.jpg'
 import workspaceSmallImage from './assets/workspace-768.jpg'
 import InstallButton from './InstallButton'
+import { clientSideAiUrl, projects } from './projects'
 import { useTheme } from './theme'
 
 const githubProfile = 'https://github.com/lyudmilpetrov'
 const repositoryUrl = `${githubProfile}/portfolio-app`
-const clientSideAiUrl = 'https://lyudmilpetrov.github.io/client-side-free-ai/'
-
-const liveProjects = [
-  {
-    title: 'Client-Side Free AI',
-    description: 'Free AI demos that run in the browser.',
-    url: clientSideAiUrl,
-  },
-  {
-    title: 'ePermitsMV',
-    description: 'Online permitting for the City of Mountain View, California.',
-    url: 'https://epermits.mountainview.gov/',
-  },
-  {
-    title: 'Sella Health',
-    description: 'Sella Health’s web application.',
-    url: 'https://app.sellahealth.com/',
-  },
-]
 
 const iconPaths = {
   arrow: 'M4 12h16m-6-6 6 6-6 6',
@@ -159,17 +141,19 @@ function App() {
         <section id="work" aria-labelledby="work-title" className="scroll-mt-4 border-t border-line pt-8 pb-12 sm:scroll-mt-6 sm:pt-13 sm:pb-18">
           <h2 id="work-title" className="mb-5 font-display text-[2.65rem] leading-none sm:mb-8 sm:text-6xl">Selected work</h2>
           <ul className="mb-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {liveProjects.map(({ title, description, url }) => (
-              <li key={url}>
-                <a href={url} className="group flex h-full min-h-27 items-start justify-between gap-3 rounded-2xl border border-line bg-surface p-5 motion-safe:transition-colors hover:border-accent sm:rounded-[1.35rem] sm:p-7">
-                  <div>
-                    <h3 className="font-display text-[2rem] leading-none">{title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
+            {projects.map(({ title, description, links }) => (
+              <li key={title}>
+                <article className="flex h-full flex-col items-start rounded-2xl border border-line bg-surface p-5 pb-3 sm:rounded-[1.35rem] sm:p-7 sm:pb-5">
+                  <h3 className="font-display text-[2rem] leading-none">{title}</h3>
+                  <p className="mt-2 mb-3 grow text-sm leading-relaxed text-muted">{description}</p>
+                  <div className="flex flex-wrap gap-x-4">
+                    {links.map(({ label, url }) => (
+                      <a key={url} href={url} aria-label={`${label} for ${title}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-accent hover:underline hover:underline-offset-4">
+                        {label} <Icon name="external" className="size-3.5 shrink-0" />
+                      </a>
+                    ))}
                   </div>
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-tint text-accent motion-safe:transition-colors group-hover:bg-action group-hover:text-on-action">
-                    <Icon name="external" className="size-4" />
-                  </span>
-                </a>
+                </article>
               </li>
             ))}
           </ul>
